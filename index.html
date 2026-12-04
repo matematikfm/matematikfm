@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematikfm</title>
+  
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .navbar { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: 1160px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+    .search-input { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 15px; border-radius: 999px; outline: none; font-size: 0.88rem; width: 240px; }
+    .banner-wrap { max-width: 1160px; margin: 22px auto 6px; padding: 0 20px; }
+    .site-banner { position: relative; border-radius: 18px; overflow: hidden; min-height: 240px; display: flex; align-items: center; padding: 36px; color: #fff; background-size: cover; background-position: center; border: 1px solid var(--border); }
+    .banner-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,13,22,0.82) 0%, rgba(9,13,22,0.4) 100%); }
+    .banner-content { position: relative; z-index: 2; max-width: 620px; }
+    .banner-content h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .banner-content p { font-size: 1rem; opacity: 0.92; margin-bottom: 16px; }
+    .banner-cta { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; }
+    .hero { max-width: 1160px; margin: 26px auto 10px; padding: 0 20px; }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 4px; }
+    .hero p { color: var(--muted); font-size: 0.96rem; }
+    .grid { max-width: 1160px; margin: 20px auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-2px); }
+    .ann-post-bar { padding: 10px 16px; color: #fff; font-size: 0.8rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .media-wrap { background: #0f172a; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; }
+    .media-wrap img, .media-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .doc-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; width: 100%; height: 100%; background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .doc-pill { padding: 5px 12px; border-radius: 8px; font-weight: 800; font-size: 0.84rem; background: #ef4444; color: #fff; }
+    .doc-pill.file { background: #3b82f6; }
+    .doc-pill.audio { background: #8b5cf6; }
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-date { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .card-title { font-weight: 700; font-size: 1rem; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); }
+    .card-footer { margin-top: auto; padding-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal.open { display: flex; }
+    .modal-inner { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 960px; width: 100%; overflow: hidden; }
+    .modal-media { background: #000; max-height: 75vh; display: flex; justify-content: center; align-items: center; }
+    .modal-media img, .modal-media video { max-width: 100%; max-height: 75vh; object-fit: contain; }
+    .modal-media iframe { width: 100%; height: 72vh; border: none; background: #fff; }
+    .modal-info { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header class="navbar"><div class="nav-inner"><div class="brand"><span class="brand-dot"></span><span>Matematikfm</span></div><input class="search-input" id="q" placeholder="İçerik ara..." oninput="render()" /></div></header>
+<section class="hero"><h1>Matematikfm</h1><p>Videolarım, fotoğraflarım ve belgelerim.</p></section>
+<main class="grid" id="grid"></main>
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()"><div class="modal-inner"><div class="modal-media" id="modalMedia"></div><div class="modal-info"><div><div id="modalTitle" style="font-weight:800;"></div><div id="modalDate" style="font-size:0.78rem;color:var(--muted);margin:2px 0;"></div><div id="modalDesc" style="font-size:0.86rem;color:var(--muted);"></div></div><div style="display:flex;gap:8px;"><a id="modalDownload" class="btn-sm" href="#" target="_blank" download>İndir / Aç</a><button class="btn-sm" onclick="closeModal()">Kapat ✕</button></div></div></div></div>
+<footer>Matematikfm</footer>
+<script>
+var ITEMS = [];
+function escHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmtDate(iso) {
+  if (!iso) return "";
+  try { return new Date(iso).toLocaleString("tr-TR", { day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" }); }
+  catch(e) { return ""; }
+}
+function openItem(id) {
+  var it = ITEMS.find(function(x){ return x.id === id; });
+  if (!it) return;
+  location.hash = "m=" + id;
+  document.getElementById("modalTitle").textContent = it.title || it.fileName || "Duyuru";
+  document.getElementById("modalDate").textContent = fmtDate(it.createdAt);
+  document.getElementById("modalDesc").textContent = it.description || "";
+  var dl = document.getElementById("modalDownload");
+  if (it.relUrl) { dl.style.display = "inline-block"; dl.href = it.relUrl; dl.setAttribute("download", it.fileName || ""); } else { dl.style.display = "none"; }
+  var box = document.getElementById("modalMedia");
+  if (it.type === "announcement") {
+    if (it.relUrl) box.innerHTML = "<img src=\"" + escHtml(it.relUrl) + "\" alt=\"\" />";
+    else box.innerHTML = "<div style=\"padding:36px 28px;color:#fff;width:100%;background:linear-gradient(135deg,#1e3a8a,#312e81);\"><span style=\"display:inline-block;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:999px;font-size:0.8rem;font-weight:700;margin-bottom:10px;\">📢 DUYURU</span><h2 style=\"font-size:1.5rem;margin-bottom:8px;\">" + escHtml(it.title) + "</h2><p style=\"opacity:0.9;white-space:pre-wrap;\">" + escHtml(it.description) + "</p></div>";
+  }
+  else if (it.type === "video") box.innerHTML = "<video src=\"" + escHtml(it.relUrl) + "\" controls autoplay playsinline></video>";
+  else if (it.type === "image") box.innerHTML = "<img src=\"" + escHtml(it.relUrl) + "\" alt=\"\" />";
+  else if (it.type === "pdf") box.innerHTML = "<iframe src=\"" + escHtml(it.relUrl) + "\"></iframe>";
+  else if (it.type === "audio") box.innerHTML = "<div style=\"padding:40px;width:100%;text-align:center;\"><audio controls autoplay src=\"" + escHtml(it.relUrl) + "\" style=\"width:100%;max-width:500px;\"></audio></div>";
+  else box.innerHTML = "<div style=\"padding:50px 20px;text-align:center;color:#fff;\"><p style=\"font-size:1.2rem;font-weight:700;margin-bottom:12px;\">" + escHtml(it.fileName) + "</p><a class=\"btn-sm\" href=\"" + escHtml(it.relUrl) + "\" download>Dosyayı İndir</a></div>";
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+  document.getElementById("modalMedia").innerHTML = "";
+  history.replaceState(null, "", location.pathname);
+}
+function copyShare(id) {
+  var url = location.origin + location.pathname + "#m=" + id;
+  navigator.clipboard.writeText(url);
+  alert("Paylaşım linki kopyalandı: " + url);
+}
+function render() {
+  var q = (document.getElementById("q").value || "").toLowerCase();
+  var filtered = ITEMS.filter(function(it) { return !q || ((it.title || "") + " " + (it.description || "") + " " + (it.fileName || "")).toLowerCase().indexOf(q) !== -1; });
+  filtered.sort(function(a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
+  var grid = document.getElementById("grid");
+  if (!filtered.length) { grid.innerHTML = "<p style=\"color:var(--muted);\">Henüz içerik bulunamadı.</p>"; return; }
+  var annHeads = { blue:"#1d4ed8", green:"#047857", yellow:"#b45309", red:"#b91c1c" };
+  grid.innerHTML = filtered.map(function(it) {
+    var dStr = fmtDate(it.createdAt);
+    if (it.type === "announcement") {
+      var hCol = annHeads[it.annStyle] || "#1d4ed8";
+      var imgPart = it.relUrl ? "<div class=\"media-wrap\" data-open=\"" + escHtml(it.id) + "\"><img src=\"" + escHtml(it.relUrl) + "\" alt=\"\" loading=\"lazy\" /></div>" : "";
+      var pinTxt = it.pinned ? "📌 " : "";
+      return "<article class=\"card ann-post\">" +
+        "<div class=\"ann-post-bar\" style=\"background:" + hCol + ";\"><span>" + pinTxt + "📢 DUYURU</span><span>📅 " + escHtml(dStr) + "</span></div>" +
+        imgPart +
+        "<div class=\"card-body\">" +
+          "<div class=\"card-title\" style=\"font-size:1.12rem;\">" + escHtml(it.title || "Duyuru") + "</div>" +
+          (it.description ? "<div class=\"card-desc\" style=\"white-space:pre-wrap;color:var(--text);opacity:0.9;\">" + escHtml(it.description) + "</div>" : "") +
+          "<div class=\"card-footer\">" +
+            "<button class=\"btn-sm\" data-open=\"" + escHtml(it.id) + "\">Gönderiyi Aç</button>" +
+            "<button class=\"btn-sm\" data-copy=\"" + escHtml(it.id) + "\">Link Kopyala</button>" +
+          "</div>" +
+        "</div>" +
+      "</article>";
+    }
+    var preview = "";
+    if (it.type === "video") preview = "<video src=\"" + escHtml(it.relUrl) + "\" controls preload=\"metadata\" onclick=\"event.stopPropagation()\"></video>";
+    else if (it.type === "image") preview = "<img src=\"" + escHtml(it.relUrl) + "\" alt=\"\" loading=\"lazy\" />";
+    else if (it.type === "pdf") preview = "<div class=\"doc-tile\"><span class=\"doc-pill\">PDF</span><span style=\"font-size:0.85rem;color:#cbd5e1;\">Görüntülemek için tıkla</span></div>";
+    else if (it.type === "audio") preview = "<div class=\"doc-tile\" onclick=\"event.stopPropagation()\"><span class=\"doc-pill audio\">SES</span><audio controls src=\"" + escHtml(it.relUrl) + "\" style=\"width:90%;margin-top:6px;\"></audio></div>";
+    else {
+      var ext = (it.fileName || "").split(".").pop().toUpperCase() || "DOSYA";
+      preview = "<div class=\"doc-tile\"><span class=\"doc-pill file\">" + escHtml(ext) + "</span><span style=\"font-size:0.85rem;color:#cbd5e1;\">" + escHtml(it.fileSizeText || "Dosya") + "</span></div>";
+    }
+    var descHtml = it.description ? "<div class=\"card-desc\">" + escHtml(it.description) + "</div>" : "";
+    var openLbl = it.type === "pdf" ? "PDF Oku" : "Aç";
+    return "<article class=\"card\">" +
+      "<div class=\"media-wrap\" data-open=\"" + escHtml(it.id) + "\">" + preview + "</div>" +
+      "<div class=\"card-body\">" +
+        "<div class=\"card-date\">📅 " + escHtml(dStr) + "</div>" +
+        "<div class=\"card-title\">" + escHtml(it.title || it.fileName) + "</div>" + descHtml +
+        "<div class=\"card-footer\">" +
+          "<button class=\"btn-sm\" data-open=\"" + escHtml(it.id) + "\">" + openLbl + "</button>" +
+          "<button class=\"btn-sm\" data-copy=\"" + escHtml(it.id) + "\">Link Kopyala</button>" +
+          "<a class=\"btn-sm\" href=\"" + escHtml(it.relUrl) + "\" target=\"_blank\" download>İndir</a>" +
+        "</div>" +
+      "</div>" +
+    "</article>";
+  }).join("");
+}
+document.getElementById("grid").addEventListener("click", function(e) {
+  var op = e.target.closest("[data-open]");
+  if (op) { openItem(op.getAttribute("data-open")); return; }
+  var cp = e.target.closest("[data-copy]");
+  if (cp) { copyShare(cp.getAttribute("data-copy")); }
+});
+render();
+if (location.hash.indexOf("#m=") === 0) openItem(location.hash.slice(3));
+</script>
+</body>
+</html>
